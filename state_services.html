@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Services by States - Gov E-Services Portal</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'>
+  <style>
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .state-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .state-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+    .state-card:hover::before { transform: scaleX(1); }
+    .state-icon {
+      width: 100px; height: 100px;
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      transition: transform var(--transition);
+    }
+    .state-card:hover .state-icon { transform: scale(1.08) rotate(3deg); }
+    .state-icon img { width: 72px; height: 72px; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>Services by States</h1>
+      <p>Explore services offered by different States and Union Territories of India</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;max-width:640px;margin-left:auto;margin-right:auto;">
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div style="font-size:2rem;font-weight:800;line-height:1;">28</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">States</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div style="font-size:2rem;font-weight:800;line-height:1;">8</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">Union Territories</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div style="font-size:2rem;font-weight:800;line-height:1;">500+</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">Services</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div style="font-size:2rem;font-weight:800;line-height:1;">24/7</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">Available</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Explore 30+ States</h2>
+        <p>Select your state to view available services</p>
+      </div>
+      <div id='statesGrid' class='grid-4'></div>
+    </div>
+  </section>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="grid-4">
+        <div><h4>Gov E-Services</h4><p style="font-size:13px;">Digital platform for citizen services in India.</p></div>
+        <div><h4>Quick Links</h4><a href="../../Main.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+        <div><h4>Services</h4><a href="all_schemes.html">All Services</a><a href="all_schemes.html">Schemes</a><a href="state_services.html">State Services</a></div>
+        <div><h4>Contact</h4><p style="font-size:13px;">Mahesana, Gujarat</p><p style="font-size:13px;">+91 99986 92224</p></div>
+      </div>
+      <div class="gov-footer-bottom"><span>© 2026 Gov E-Services Portal | All Rights Reserved</span></div>
+    </div>
+  </footer>
+
+  <script>
+    // Local state map images
+    const stateFileNames = {
+      'Jharkhand': 'Jharkhand_map.png',
+      'Odisha': 'Odisha_map.png'
+    };
+    const stateImg = (name) => {
+      const fileName = stateFileNames[name] || name.replace(/ /g, '_') + '.png';
+      return '../../assets/img/states/' + fileName;
+    };
+
+    const states = [
+      { name: 'Andhra Pradesh', services: 45, slug: 'andhra-pradesh' },
+      { name: 'Arunachal Pradesh', services: 32, slug: 'arunachal-pradesh' },
+      { name: 'Assam', services: 38, slug: 'assam' },
+      { name: 'Bihar', services: 42, slug: 'bihar' },
+      { name: 'Chhattisgarh', services: 35, slug: 'chhattisgarh' },
+      { name: 'Delhi', services: 55, slug: 'delhi' },
+      { name: 'Goa', services: 30, slug: 'goa' },
+      { name: 'Gujarat', services: 48, slug: 'gujarat' },
+      { name: 'Haryana', services: 44, slug: 'haryana' },
+      { name: 'Himachal Pradesh', services: 36, slug: 'himachal-pradesh' },
+      { name: 'Jammu and Kashmir', services: 40, slug: 'jammu-kashmir' },
+      { name: 'Jharkhand', services: 37, slug: 'jharkhand' },
+      { name: 'Karnataka', services: 50, slug: 'karnataka' },
+      { name: 'Kerala', services: 46, slug: 'kerala' },
+      { name: 'Ladakh', services: 28, slug: 'ladakh' },
+      { name: 'Madhya Pradesh', services: 43, slug: 'madhya-pradesh' },
+      { name: 'Maharashtra', services: 52, slug: 'maharashtra' },
+      { name: 'Manipur', services: 31, slug: 'manipur' },
+      { name: 'Meghalaya', services: 29, slug: 'meghalaya' },
+      { name: 'Mizoram', services: 27, slug: 'mizoram' },
+      { name: 'Nagaland', services: 30, slug: 'nagaland' },
+      { name: 'Odisha', services: 41, slug: 'odisha' },
+      { name: 'Punjab', services: 45, slug: 'punjab' },
+      { name: 'Rajasthan', services: 47, slug: 'rajasthan' },
+      { name: 'Sikkim', services: 26, slug: 'sikkim' },
+      { name: 'Tamil Nadu', services: 51, slug: 'tamil-nadu' },
+      { name: 'Telangana', services: 49, slug: 'telangana' },
+      { name: 'Tripura', services: 28, slug: 'tripura' },
+      { name: 'Uttarakhand', services: 39, slug: 'uttarakhand' },
+      { name: 'Uttar Pradesh', services: 53, slug: 'uttar-pradesh' },
+      { name: 'West Bengal', services: 48, slug: 'west-bengal' }
+    ];
+
+    function displayStates() {
+      const container = document.getElementById('statesGrid');
+      container.innerHTML = states.map(state => `
+        <div class='state-card' onclick='viewStateServices("${state.name}")'>
+          <div class='state-icon'>
+            <img src='${stateImg(state.name)}' alt='${state.name}' onerror='this.src="data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'%3E%3Ctext y=\\'.9em\\' font-size=\\'50\\'%3E🏛️%3C/text%3E%3C/svg%3E"'>
+          </div>
+          <h4 style="margin-bottom:6px;">${state.name}</h4>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">${state.services} Services Available</p>
+          <span class="btn btn-outline btn-sm" style="pointer-events:none;">View Services →</span>
+        </div>
+      `).join('');
+    }
+
+    function viewStateServices(stateName) {
+      const state = states.find(s => s.name === stateName);
+      if (state && state.slug) {
+        window.location.href = 'state_detail.html?state=' + state.slug;
+      }
+    }
+
+    displayStates();
+  </script>
+</body>
+</html>

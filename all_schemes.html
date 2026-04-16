@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Schemes - Gov E-Services Portal</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .scheme-card { cursor:pointer; border-left:4px solid var(--success); }
+    .scheme-card:hover { border-left-color:var(--accent); }
+    .scheme-icon {
+      width:52px; height:52px; border-radius:var(--radius-md);
+      background:var(--bg); display:flex; align-items:center;
+      justify-content:center; font-size:1.4rem; flex-shrink:0;
+    }
+    .filter-btn {
+      padding:7px 16px; border-radius:var(--radius-full);
+      border:1.5px solid var(--border); background:var(--white);
+      color:var(--text); font-size:13px; font-weight:500;
+      cursor:pointer; transition:all var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background:var(--primary); color:var(--white); border-color:var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>200+ Government Schemes</h1>
+      <p>Empowering citizens through welfare programs</p>
+      <div style="max-width:560px;margin:24px auto 0;">
+        <input type="text" id="schemeSearch" placeholder="Search schemes (e.g., PM-KISAN, Ayushman Bharat...)"
+          class="form-input" style="font-size:14px;" onkeyup="searchSchemes()" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="background:var(--white);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:0;">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-primary">📋</div>
+          <div><div class="stat-value">200+</div><div class="stat-label">Active Schemes</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-success">👥</div>
+          <div><div class="stat-value">50Cr+</div><div class="stat-label">Beneficiaries</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-accent">💰</div>
+          <div><div class="stat-value">₹10L Cr</div><div class="stat-label">Budget Allocated</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-info">🌐</div>
+          <div><div class="stat-value">100%</div><div class="stat-label">Digital</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px;">
+        <button class="filter-btn active" onclick="filterSchemes('all')">All Schemes</button>
+        <button class="filter-btn" onclick="filterSchemes('agriculture')">🌾 Agriculture</button>
+        <button class="filter-btn" onclick="filterSchemes('health')">🏥 Health</button>
+        <button class="filter-btn" onclick="filterSchemes('education')">🎓 Education</button>
+        <button class="filter-btn" onclick="filterSchemes('housing')">🏠 Housing</button>
+        <button class="filter-btn" onclick="filterSchemes('women')">👩 Women</button>
+        <button class="filter-btn" onclick="filterSchemes('finance')">💳 Finance</button>
+      </div>
+
+      <div id="schemesContainer" class="grid-3"></div>
+    </div>
+  </section>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="grid-4">
+        <div>
+          <h4>Gov E-Services</h4>
+          <p style="font-size:13px;">Digital platform for citizen services in India.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="../../Main.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <a href="all_schemes.html">All Services</a>
+          <a href="state_services.html">State Services</a>
+          <a href="all_schemes.html">Schemes</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+      <div class="gov-footer-bottom">
+        <span>© 2026 Gov E-Services Portal | All Rights Reserved</span>
+        <span>Government of India | Digital India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const schemes = [
+      {id:1,name:'PM-KISAN',description:'Direct income support of ₹6000/year to farmers',category:'agriculture',icon:'🌾',link:'https://pmkisan.gov.in/'},
+      {id:2,name:'Ayushman Bharat',description:'Health insurance up to ₹5 lakh per family',category:'health',icon:'🏥',link:'https://pmjay.gov.in/'},
+      {id:3,name:'PM Awas Yojana',description:'Housing for all by 2022',category:'housing',icon:'🏠',link:'https://pmaymis.gov.in/'},
+      {id:4,name:'Sukanya Samriddhi Yojana',description:'Savings scheme for girl child',category:'women',icon:'👧',link:'services_portal.html'},
+      {id:5,name:'National Scholarship Portal',description:'Scholarships for students',category:'education',icon:'🎓',link:'https://scholarships.gov.in/'},
+      {id:6,name:'Pradhan Mantri Mudra Yojana',description:'Loans up to ₹10 lakh for small businesses',category:'finance',icon:'💰',link:'https://www.mudra.org.in/'},
+      {id:7,name:'Atal Pension Yojana',description:'Pension scheme for unorganized sector',category:'finance',icon:'👴',link:'https://npscra.nsdl.co.in/'},
+      {id:8,name:'PM Fasal Bima Yojana',description:'Crop insurance for farmers',category:'agriculture',icon:'🌱',link:'https://pmfby.gov.in/'},
+      {id:9,name:'Beti Bachao Beti Padhao',description:'Save and educate girl child',category:'women',icon:'👶',link:'services_portal.html'},
+      {id:10,name:'Swachh Bharat Mission',description:'Clean India campaign',category:'housing',icon:'🧹',link:'https://swachhbharatmission.gov.in/'},
+      {id:11,name:'PM Ujjwala Yojana',description:'Free LPG connections to poor families',category:'housing',icon:'🔥',link:'services_portal.html'},
+      {id:12,name:'National Health Mission',description:'Improve healthcare delivery',category:'health',icon:'⚕️',link:'https://nhm.gov.in/'},
+      {id:13,name:'Mid-Day Meal Scheme',description:'Free meals for school children',category:'education',icon:'🍱',link:'services_portal.html'},
+      {id:14,name:'PM Kaushal Vikas Yojana',description:'Skill development training',category:'education',icon:'🛠️',link:'https://www.pmkvyofficial.org/'},
+      {id:15,name:'Stand Up India',description:'Loans for SC/ST and women entrepreneurs',category:'finance',icon:'🚀',link:'https://www.standupmitra.in/'},
+      {id:16,name:'PM Matru Vandana Yojana',description:'Maternity benefit scheme',category:'women',icon:'🤰',link:'services_portal.html'},
+      {id:17,name:'Soil Health Card Scheme',description:'Soil testing for farmers',category:'agriculture',icon:'🌍',link:'services_portal.html'},
+      {id:18,name:'Rashtriya Swasthya Bima Yojana',description:'Health insurance for BPL families',category:'health',icon:'💊',link:'services_portal.html'},
+      {id:19,name:'PM Gram Sadak Yojana',description:'Rural road connectivity',category:'housing',icon:'🛣️',link:'services_portal.html'},
+      {id:20,name:'National Rural Employment Guarantee',description:'100 days employment guarantee',category:'finance',icon:'👷',link:'https://nrega.nic.in/'},
+    ];
+
+    function displaySchemes(list) {
+      document.getElementById('schemesContainer').innerHTML = list.map(s => `
+        <a href="${s.link}" class="card scheme-card" style="display:block;text-decoration:none;">
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div class="scheme-icon">${s.icon}</div>
+            <div style="flex:1;">
+              <h3 style="margin-bottom:6px;">${s.name}</h3>
+              <p style="margin-bottom:10px;font-size:13px;">${s.description}</p>
+              <span class="badge badge-primary">${s.category.toUpperCase()}</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function filterSchemes(cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      displaySchemes(cat === 'all' ? schemes : schemes.filter(s => s.category === cat));
+    }
+
+    function searchSchemes() {
+      const q = document.getElementById('schemeSearch').value.toLowerCase();
+      displaySchemes(schemes.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        s.description.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q)
+      ));
+    }
+
+    displaySchemes(schemes);
+  </script>
+</body>
+</html>

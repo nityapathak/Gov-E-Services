@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Gov E-Services</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body style="background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 60%,#2563EB 100%);min-height:100vh;display:flex;flex-direction:column;">
+  <script src="../../assets/js/navbar.js"></script>
+
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 16px;">
+    <div class="card" style="width:100%;max-width:420px;box-shadow:var(--shadow-xl);">
+      <div style="text-align:center;margin-bottom:28px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/120px-Emblem_of_India.svg.png" style="height:56px;margin-bottom:12px;" alt="Emblem" />
+        <h2 style="margin-bottom:4px;">Login to Your Account</h2>
+        <p style="font-size:13px;">Access government services securely</p>
+      </div>
+
+      <div id="message" style="display:none;margin-bottom:16px;"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Mobile / Email</label>
+          <input type="text" id="email" name="email" class="form-input" placeholder="Enter mobile or email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="password" name="password" class="form-input" placeholder="Enter password" required />
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:13px;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="remember" /> Remember me
+          </label>
+          <a href="#" style="color:var(--primary);">Forgot Password?</a>
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary w-full" style="justify-content:center;padding:12px;">Login</button>
+      </form>
+
+      <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--text-secondary);">
+        Don't have an account? <a href="signup.html" style="color:var(--primary);font-weight:600;">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const msg = document.getElementById('message');
+      btn.disabled = true; btn.textContent = 'Logging in...';
+      const formData = { email: document.getElementById('email').value, password: document.getElementById('password').value };
+      try {
+        const r = await fetch('../../api/auth/login_handler.php', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(formData) });
+        if (!r.ok) throw new Error('HTTP '+r.status);
+        const d = await r.json();
+        if (d.success) {
+          msg.className = 'alert alert-success'; msg.textContent = d.message; msg.style.display = 'flex';
+          localStorage.setItem('user', JSON.stringify(d.data.user));
+          setTimeout(() => { window.location.href = d.data.user.role === 'admin' ? '../admin/admin_panel.html' : '../user/user_dashboard.html'; }, 1000);
+        } else {
+          msg.className = 'alert alert-danger'; msg.textContent = d.message; msg.style.display = 'flex';
+          btn.disabled = false; btn.textContent = 'Login';
+        }
+      } catch (err) {
+        msg.className = 'alert alert-danger'; msg.textContent = 'Connection error: ' + err.message; msg.style.display = 'flex';
+        btn.disabled = false; btn.textContent = 'Login';
+      }
+    });
+  </script>
+</body>
+</html>

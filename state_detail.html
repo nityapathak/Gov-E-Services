@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">State Services - Gov E-Services Portal</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .category-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-identity   { background: #E3F2FD; color: #1565C0; }
+    .badge-certificate{ background: #F3E5F5; color: #6A1B9A; }
+    .badge-welfare    { background: #E8F5E9; color: #2E7D32; }
+    .badge-education  { background: #FFF3E0; color: #E65100; }
+    .badge-health     { background: #E0F2F1; color: #00695C; }
+    .badge-finance    { background: #FFF9C4; color: #F57F17; }
+    .badge-transport  { background: #E1F5FE; color: #0277BD; }
+    .badge-agriculture{ background: #F1F8E9; color: #558B2F; }
+  </style>
+</head>
+<body>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container hero-content text-center">
+      <div style="margin-bottom:20px;">
+        <img id="stateImage" src="" alt="State" style="width:100px;height:100px;object-fit:contain;background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:12px;margin:0 auto;display:block;">
+      </div>
+      <h1 id="stateHeading">State Services</h1>
+      <p id="stateDescription" style="margin-top:10px;font-size:1.05rem;">Explore government services and schemes available in this state</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;max-width:640px;margin-left:auto;margin-right:auto;">
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div id="serviceCount" style="font-size:2rem;font-weight:800;line-height:1;">0</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">Services</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div id="schemeCount" style="font-size:2rem;font-weight:800;line-height:1;">0</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">Schemes</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div id="categoryCount" style="font-size:2rem;font-weight:800;line-height:1;">0</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">Categories</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:var(--radius-md);padding:20px;text-align:center;color:var(--white);">
+          <div style="font-size:2rem;font-weight:800;line-height:1;">24/7</div>
+          <div style="font-size:12px;opacity:.85;margin-top:4px;">Available</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Available Services</h2>
+        <p>State-specific government services</p>
+      </div>
+      <div id="servicesGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2>State Schemes</h2>
+        <p>Welfare schemes for citizens</p>
+      </div>
+      <div id="schemesGrid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="grid-4">
+        <div><h4>Gov E-Services</h4><p style="font-size:13px;">Digital platform for citizen services in India.</p></div>
+        <div><h4>Quick Links</h4><a href="../../Main.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+        <div><h4>Services</h4><a href="all_schemes.html">All Services</a><a href="all_schemes.html">Schemes</a><a href="state_services.html">State Services</a></div>
+        <div><h4>Contact</h4><p style="font-size:13px;">Mahesana, Gujarat</p><p style="font-size:13px;">+91 99986 92224</p></div>
+      </div>
+      <div class="gov-footer-bottom"><span>© 2026 Gov E-Services Portal | All Rights Reserved</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const stateData = {
+      'andhra-pradesh': {
+        name: 'Andhra Pradesh',
+        image: '../../assets/img/states/Andhra_Pradesh.png',
+        description: 'Access government services and welfare schemes in Andhra Pradesh',
+        services: [
+          { name: 'AP Ration Card', category: 'welfare', description: 'Apply for ration card online', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth and get certificate', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records', category: 'identity', description: 'View and download land records', link: 'services_portal.html' },
+          { name: 'Pension Services', category: 'welfare', description: 'Apply for pension schemes', link: 'services_portal.html' },
+          { name: 'Electricity Bill Payment', category: 'finance', description: 'Pay electricity bills online', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills online', link: '../user/payment_gateway.html' },
+          { name: 'Property Tax', category: 'finance', description: 'Pay property tax online', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'YSR Rythu Bharosa', category: 'agriculture', description: 'Financial assistance to farmers', benefits: '₹13,500 per year' },
+          { name: 'Amma Vodi', category: 'education', description: 'Financial assistance for education', benefits: '₹15,000 per year' },
+          { name: 'YSR Cheyutha', category: 'welfare', description: 'Financial assistance to women', benefits: '₹18,750 per year' }
+        ]
+      },
+      'maharashtra': {
+        name: 'Maharashtra',
+        image: '../../assets/img/states/Maharashtra.png',
+        description: 'Access government services and welfare schemes in Maharashtra',
+        services: [
+          { name: 'Maharashtra Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Domicile Certificate', category: 'certificate', description: 'Get domicile certificate', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Death Certificate', category: 'certificate', description: 'Register death', link: 'services_portal.html' },
+          { name: 'Property Registration', category: 'identity', description: 'Register property online', link: 'services_portal.html' },
+          { name: 'Electricity Connection', category: 'finance', description: 'Apply for new connection', link: 'services_portal.html' },
+          { name: 'MSEB Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' },
+          { name: 'Vehicle Registration', category: 'transport', description: 'Register vehicle', link: 'services_portal.html' }
+        ],
+        schemes: [
+          { name: 'Mahatma Jyotiba Phule Jan Arogya Yojana', category: 'health', description: 'Health insurance scheme', benefits: 'Up to ₹1.5 lakh' },
+          { name: 'Farmers Loan Waiver', category: 'agriculture', description: 'Farm loan waiver', benefits: 'Up to ₹1.5 lakh' },
+          { name: 'Ladki Bahin Yojana', category: 'welfare', description: 'Financial assistance to women', benefits: '₹1,500 per month' }
+        ]
+      },
+      'gujarat': {
+        name: 'Gujarat',
+        image: '../../assets/img/states/Gujarat.png',
+        description: 'Access government services and welfare schemes in Gujarat',
+        services: [
+          { name: 'Gujarat Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'Electricity Bill', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' },
+          { name: 'Property Tax', category: 'finance', description: 'Pay property tax', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Vahli Dikri Yojana', category: 'education', description: 'Financial assistance for girl child', benefits: '₹1 lakh on 18th birthday' },
+          { name: 'Mukhyamantri Yuva Swavalamban Yojana', category: 'education', description: 'Skill development for youth', benefits: 'Free training' },
+          { name: 'Kisan Suryoday Yojana', category: 'agriculture', description: 'Electricity for farmers', benefits: 'Day-time power supply' }
+        ]
+      },
+      'delhi': {
+        name: 'Delhi',
+        image: '../../assets/img/states/Delhi.png',
+        description: 'Access government services and welfare schemes in Delhi',
+        services: [
+          { name: 'Delhi Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Death Certificate', category: 'certificate', description: 'Register death', link: 'services_portal.html' },
+          { name: 'Marriage Certificate', category: 'certificate', description: 'Register marriage', link: 'services_portal.html' },
+          { name: 'Driving License', category: 'transport', description: 'Apply for DL', link: 'services_portal.html' },
+          { name: 'Vehicle Registration', category: 'transport', description: 'Register vehicle', link: 'services_portal.html' },
+          { name: 'Electricity Bill', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Free Electricity Scheme', category: 'welfare', description: 'Free electricity up to 200 units', benefits: 'Up to 200 units free' },
+          { name: 'Free Water Scheme', category: 'welfare', description: 'Free water up to 20,000 liters', benefits: '20,000 liters free' },
+          { name: 'Mukhyamantri Tirth Yatra Yojana', category: 'welfare', description: 'Free pilgrimage for senior citizens', benefits: 'Free travel' }
+        ]
+      },
+      'karnataka': {
+        name: 'Karnataka',
+        image: '../../assets/img/states/Karnataka.png',
+        description: 'Access government services and welfare schemes in Karnataka',
+        services: [
+          { name: 'Karnataka Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records (Bhoomi)', category: 'identity', description: 'View land records online', link: 'services_portal.html' },
+          { name: 'BESCOM Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' },
+          { name: 'Property Tax', category: 'finance', description: 'Pay property tax', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Krishi Bhagya Scheme', category: 'agriculture', description: 'Irrigation support for farmers', benefits: 'Subsidy on equipment' },
+          { name: 'Ksheera Bhagya Scheme', category: 'education', description: 'Free milk for school children', benefits: 'Free milk 5 days/week' },
+          { name: 'Gruha Lakshmi Scheme', category: 'welfare', description: 'Financial assistance to women', benefits: '₹2,000 per month' }
+        ]
+      },
+      'tamil-nadu': {
+        name: 'Tamil Nadu',
+        image: '../../assets/img/states/Tamil_Nadu.png',
+        description: 'Access government services and welfare schemes in Tamil Nadu',
+        services: [
+          { name: 'TN Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Community Certificate', category: 'certificate', description: 'Apply for community certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'TNEB Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' },
+          { name: 'Property Tax', category: 'finance', description: 'Pay property tax', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Amma Unavagam', category: 'welfare', description: 'Subsidized food scheme', benefits: 'Meals at ₹5-20' },
+          { name: 'Free Laptop Scheme', category: 'education', description: 'Free laptops for students', benefits: 'Free laptop' },
+          { name: 'Kalaignar Magalir Urimai Thogai', category: 'welfare', description: 'Financial assistance to women', benefits: '₹1,000 per month' }
+        ]
+      },
+      'telangana': {
+        name: 'Telangana',
+        image: '../../assets/img/states/Telangana.png',
+        description: 'Access government services and welfare schemes in Telangana',
+        services: [
+          { name: 'Telangana Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records (Dharani)', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'Electricity Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Rythu Bandhu', category: 'agriculture', description: 'Investment support for farmers', benefits: '₹10,000 per acre/year' },
+          { name: 'Aasara Pension', category: 'welfare', description: 'Pension for elderly and disabled', benefits: '₹2,016 per month' },
+          { name: 'KCR Kit', category: 'health', description: 'Maternity assistance', benefits: 'Free kit worth ₹12,000' }
+        ]
+      },
+      'west-bengal': {
+        name: 'West Bengal',
+        image: '../../assets/img/states/West_Bengal.png',
+        description: 'Access government services and welfare schemes in West Bengal',
+        services: [
+          { name: 'WB Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records (Banglarbhumi)', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'Electricity Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Kanyashree Prakalpa', category: 'education', description: 'Financial assistance for girl child education', benefits: '₹25,000 on 18th birthday' },
+          { name: 'Krishak Bandhu', category: 'agriculture', description: 'Income support for farmers', benefits: '₹10,000 per year' },
+          { name: 'Lakshmir Bhandar', category: 'welfare', description: 'Financial assistance to women', benefits: '₹1,000 per month' }
+        ]
+      },
+      'uttar-pradesh': {
+        name: 'Uttar Pradesh',
+        image: '../../assets/img/states/Uttar_Pradesh.png',
+        description: 'Access government services and welfare schemes in Uttar Pradesh',
+        services: [
+          { name: 'UP Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'Electricity Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Kanya Sumangala Yojana', category: 'welfare', description: 'Financial assistance for girl child', benefits: '₹15,000 in installments' },
+          { name: 'UP Free Laptop Scheme', category: 'education', description: 'Free laptops for students', benefits: 'Free laptop' },
+          { name: 'Mukhyamantri Kisan Kalyan Yojana', category: 'agriculture', description: 'Financial assistance to farmers', benefits: '₹6,000 per year' }
+        ]
+      },
+      'rajasthan': {
+        name: 'Rajasthan',
+        image: '../../assets/img/states/Rajasthan.png',
+        description: 'Access government services and welfare schemes in Rajasthan',
+        services: [
+          { name: 'Rajasthan Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records (Apna Khata)', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'Electricity Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Bhamashah Yojana', category: 'welfare', description: 'Financial inclusion scheme', benefits: 'Direct benefit transfer' },
+          { name: 'Indira Rasoi Yojana', category: 'welfare', description: 'Subsidized meals', benefits: 'Meals at ₹8' },
+          { name: 'Mukhyamantri Chiranjeevi Yojana', category: 'health', description: 'Health insurance', benefits: 'Up to ₹25 lakh' }
+        ]
+      },
+      'punjab': {
+        name: 'Punjab',
+        image: '../../assets/img/states/Punjab.png',
+        description: 'Access government services and welfare schemes in Punjab',
+        services: [
+          { name: 'Punjab Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'Electricity Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Shagun Scheme', category: 'welfare', description: 'Financial assistance for girl child marriage', benefits: '₹51,000' },
+          { name: 'Smart Ration Card Scheme', category: 'welfare', description: 'Digitized ration distribution', benefits: 'Subsidized food' },
+          { name: 'Aam Aadmi Insurance Scheme', category: 'health', description: 'Health insurance', benefits: 'Up to ₹5 lakh' }
+        ]
+      },
+      'haryana': {
+        name: 'Haryana',
+        image: '../../assets/img/states/Haryana.png',
+        description: 'Access government services and welfare schemes in Haryana',
+        services: [
+          { name: 'Haryana Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records (Jamabandi)', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'Electricity Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Beti Bachao Beti Padhao', category: 'education', description: 'Girl child education scheme', benefits: 'Financial assistance' },
+          { name: 'Mukhyamantri Parivar Samridhi Yojana', category: 'welfare', description: 'Family welfare scheme', benefits: '₹6,000 per year' },
+          { name: 'Haryana Kaushal Rozgar Nigam', category: 'education', description: 'Skill development', benefits: 'Free training' }
+        ]
+      },
+      'kerala': {
+        name: 'Kerala',
+        image: '../../assets/img/states/Kerala.png',
+        description: 'Access government services and welfare schemes in Kerala',
+        services: [
+          { name: 'Kerala Ration Card', category: 'welfare', description: 'Apply for ration card', link: 'services_portal.html' },
+          { name: 'Birth Certificate', category: 'certificate', description: 'Register birth', link: 'services_portal.html' },
+          { name: 'Caste Certificate', category: 'certificate', description: 'Apply for caste certificate', link: 'services_portal.html' },
+          { name: 'Income Certificate', category: 'certificate', description: 'Get income certificate', link: 'services_portal.html' },
+          { name: 'Land Records', category: 'identity', description: 'View land records', link: 'services_portal.html' },
+          { name: 'KSEB Bill Payment', category: 'finance', description: 'Pay electricity bills', link: '../user/payment_gateway.html' },
+          { name: 'Water Bill Payment', category: 'finance', description: 'Pay water bills', link: '../user/payment_gateway.html' }
+        ],
+        schemes: [
+          { name: 'Karunya Benevolent Fund', category: 'health', description: 'Medical assistance', benefits: 'Up to ₹2 lakh' },
+          { name: 'Pension Scheme', category: 'welfare', description: 'Social security pension', benefits: '₹1,600 per month' },
+          { name: 'Life Mission', category: 'welfare', description: 'Housing for all', benefits: 'Financial assistance' }
+        ]
+      }
+    };
+
+    function getStateFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('state') || 'maharashtra';
+    }
+
+    function loadStateData() {
+      const stateKey = getStateFromURL();
+      const state = stateData[stateKey];
+      if (!state) { window.location.href = 'state_services.html'; return; }
+
+      document.getElementById('pageTitle').textContent = state.name + ' Services - Gov E-Services Portal';
+      document.getElementById('stateHeading').textContent = state.name;
+      document.getElementById('stateDescription').textContent = state.description;
+      document.getElementById('stateImage').src = state.image;
+      document.getElementById('stateImage').alt = state.name;
+      document.getElementById('serviceCount').textContent = state.services.length;
+      document.getElementById('schemeCount').textContent = state.schemes.length;
+      const categories = new Set(state.services.map(s => s.category));
+      document.getElementById('categoryCount').textContent = categories.size;
+      displayServices(state.services);
+      displaySchemes(state.schemes);
+    }
+
+    function displayServices(services) {
+      const container = document.getElementById('servicesGrid');
+      container.innerHTML = services.map(service => `
+        <div class="service-card" onclick="window.location.href='${service.link}'">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+            <div style="width:44px;height:44px;border-radius:var(--radius-sm);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:20px;">
+              ${getCategoryIcon(service.category)}
+            </div>
+            <span class="category-badge badge-${service.category}">${service.category}</span>
+          </div>
+          <h4 style="margin-bottom:6px;">${service.name}</h4>
+          <p style="font-size:13px;margin-bottom:12px;">${service.description}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:600;color:var(--primary);">Apply Now</span>
+            <i class="fas fa-arrow-right" style="color:var(--primary);"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function displaySchemes(schemes) {
+      const container = document.getElementById('schemesGrid');
+      container.innerHTML = schemes.map(scheme => `
+        <div class="service-card" onclick="window.location.href='all_schemes.html'">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+            <div style="width:44px;height:44px;border-radius:var(--radius-sm);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:20px;">🎯</div>
+            <span class="category-badge badge-${scheme.category}">${scheme.category}</span>
+          </div>
+          <h4 style="margin-bottom:6px;">${scheme.name}</h4>
+          <p style="font-size:13px;margin-bottom:10px;">${scheme.description}</p>
+          <div style="background:#F0FDF4;border-radius:var(--radius-sm);padding:10px;margin-bottom:12px;">
+            <p style="font-size:12px;font-weight:600;color:var(--success);">Benefits: ${scheme.benefits}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:600;color:var(--primary);">Learn More</span>
+            <i class="fas fa-arrow-right" style="color:var(--primary);"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getCategoryIcon(category) {
+      const icons = { 'identity':'🆔','certificate':'📜','welfare':'🤝','education':'🎓','health':'🏥','finance':'💰','transport':'🚗','agriculture':'🌾' };
+      return icons[category] || '📋';
+    }
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    if (darkModeToggle) {
+      const html = document.documentElement;
+      if (localStorage.getItem('theme') === 'dark') {
+        html.setAttribute('data-theme', 'dark');
+        darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      }
+      darkModeToggle.addEventListener('click', () => {
+        if (html.getAttribute('data-theme') === 'dark') {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+          darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+          html.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+          darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+      });
+    }
+
+    loadStateData();
+  </script>
+</body>
+</html>

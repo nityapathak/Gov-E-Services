@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Application | Gov E-Services</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <style>
+    .timeline-item { position: relative; padding-left: 52px; padding-bottom: 28px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 36px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .timeline-dot.done { background: var(--success); color: #fff; }
+    .timeline-dot.pending { background: var(--border); color: var(--text-secondary); }
+    .app-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      transition: all var(--transition);
+    }
+    .app-row:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+  </style>
+</head>
+<body>
+  <script>
+    (function(){
+      const u = localStorage.getItem('user');
+      if (!u) { alert('Please login to track your applications'); window.location.href = '../auth/login.html'; }
+    })();
+  </script>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>Application Tracker</h1>
+      <p>Enter your application number to check real-time status</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg);">
+    <div class="container" style="max-width:860px;">
+
+      <!-- Search -->
+      <div class="card" style="margin-bottom:28px;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <input type="text" id="applicationNumber" placeholder="Enter Application Number (e.g., APP123456)"
+            class="form-input" style="flex:1;min-width:200px;" />
+          <button onclick="trackApplication()" class="btn btn-primary">🔍 Track</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Sample: APP123456, APP789012, APP345678</p>
+        <div id="trackingResult" style="display:none;margin-top:20px;"></div>
+      </div>
+
+      <!-- My Applications -->
+      <div class="card">
+        <h3 style="margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--accent);">📋 My Applications</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+
+          <div class="app-row">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span class="badge badge-approved">APPROVED</span>
+                  <span style="font-size:12px;color:var(--text-secondary);font-family:monospace;">APP123456</span>
+                </div>
+                <h4 style="margin-bottom:4px;">Aadhaar Update Request</h4>
+                <p style="font-size:13px;">Submitted on: 5 Feb 2026</p>
+              </div>
+              <button onclick="viewDetails('APP123456')" class="btn btn-primary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <div class="app-row">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span class="badge badge-processing">IN PROGRESS</span>
+                  <span style="font-size:12px;color:var(--text-secondary);font-family:monospace;">APP789012</span>
+                </div>
+                <h4 style="margin-bottom:4px;">Birth Certificate Application</h4>
+                <p style="font-size:13px;">Submitted on: 8 Feb 2026</p>
+              </div>
+              <button onclick="viewDetails('APP789012')" class="btn btn-primary btn-sm">View Details</button>
+            </div>
+          </div>
+
+          <div class="app-row">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span class="badge badge-primary">SUBMITTED</span>
+                  <span style="font-size:12px;color:var(--text-secondary);font-family:monospace;">APP345678</span>
+                </div>
+                <h4 style="margin-bottom:4px;">Passport Application</h4>
+                <p style="font-size:13px;">Submitted on: 9 Feb 2026</p>
+              </div>
+              <button onclick="viewDetails('APP345678')" class="btn btn-primary btn-sm">View Details</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="grid-4">
+        <div><h4>Gov E-Services</h4><p style="font-size:13px;">Digital platform for citizen services in India.</p></div>
+        <div><h4>Quick Links</h4><a href="../../Main.html">Home</a><a href="../public/about.html">About Us</a><a href="../public/contact.html">Contact</a></div>
+        <div><h4>Services</h4><a href="../public/all_services.html">All Services</a><a href="../public/all_schemes.html">Schemes</a><a href="../public/state_services.html">State Services</a></div>
+        <div><h4>Contact</h4><p style="font-size:13px;">Mahesana, Gujarat</p><p style="font-size:13px;">+91 99986 92224</p></div>
+      </div>
+      <div class="gov-footer-bottom"><span>© 2026 Gov E-Services Portal | All Rights Reserved</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const applications = {
+      'APP123456': {
+        service: 'Aadhaar Update Request', status: 'Approved', badgeClass: 'badge-approved',
+        submittedDate: '5 Feb 2026', amount: '₹100',
+        timeline: [
+          { status: 'Application Submitted', date: '5 Feb 2026, 10:30 AM', done: true },
+          { status: 'Payment Verified', date: '5 Feb 2026, 10:35 AM', done: true },
+          { status: 'Under Review', date: '6 Feb 2026, 2:00 PM', done: true },
+          { status: 'Approved', date: '7 Feb 2026, 11:00 AM', done: true },
+          { status: 'Document Ready', date: '8 Feb 2026, 9:00 AM', done: true }
+        ]
+      },
+      'APP789012': {
+        service: 'Birth Certificate Application', status: 'In Progress', badgeClass: 'badge-processing',
+        submittedDate: '8 Feb 2026', amount: '₹50',
+        timeline: [
+          { status: 'Application Submitted', date: '8 Feb 2026, 3:15 PM', done: true },
+          { status: 'Payment Verified', date: '8 Feb 2026, 3:20 PM', done: true },
+          { status: 'Under Review', date: '9 Feb 2026, 10:00 AM', done: true },
+          { status: 'Verification Pending', date: 'Expected: 11 Feb 2026', done: false },
+          { status: 'Document Ready', date: 'Expected: 12 Feb 2026', done: false }
+        ]
+      },
+      'APP345678': {
+        service: 'Passport Application', status: 'Submitted', badgeClass: 'badge-primary',
+        submittedDate: '9 Feb 2026', amount: '₹200',
+        timeline: [
+          { status: 'Application Submitted', date: '9 Feb 2026, 11:45 AM', done: true },
+          { status: 'Payment Verified', date: '9 Feb 2026, 11:50 AM', done: true },
+          { status: 'Document Verification', date: 'Expected: 10 Feb 2026', done: false },
+          { status: 'Police Verification', date: 'Expected: 15 Feb 2026', done: false },
+          { status: 'Passport Ready', date: 'Expected: 20 Feb 2026', done: false }
+        ]
+      }
+    };
+
+    function trackApplication() {
+      const num = document.getElementById('applicationNumber').value.trim().toUpperCase();
+      if (!num) { alert('Please enter an application number'); return; }
+      const app = applications[num];
+      const result = document.getElementById('trackingResult');
+      result.style.display = 'block';
+      if (!app) {
+        result.innerHTML = `<div class="alert alert-danger">Application <strong>${num}</strong> not found. Please check the number and try again.</div>`;
+        return;
+      }
+      viewDetails(num);
+    }
+
+    function viewDetails(num) {
+      const app = applications[num];
+      const timelineHTML = app.timeline.map((item, i) => `
+        <div class="timeline-item">
+          <div class="timeline-dot ${item.done ? 'done' : 'pending'}">${item.done ? '✓' : i + 1}</div>
+          <div>
+            <h4 style="margin-bottom:3px;color:${item.done ? 'var(--text)' : 'var(--muted)'};">${item.status}</h4>
+            <p style="font-size:13px;color:var(--text-secondary);">${item.date}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const result = document.getElementById('trackingResult');
+      result.style.display = 'block';
+      result.innerHTML = `
+        <div style="border-top:4px solid var(--primary);border-radius:var(--radius-md);background:var(--bg);padding:24px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <span class="badge ${app.badgeClass}">${app.status.toUpperCase()}</span>
+                <span style="font-size:12px;color:var(--text-secondary);font-family:monospace;">${num}</span>
+              </div>
+              <h3 style="margin-bottom:4px;">${app.service}</h3>
+              <p style="font-size:13px;">Submitted: ${app.submittedDate} &nbsp;·&nbsp; Amount: ${app.amount}</p>
+            </div>
+            <button onclick="downloadReceipt('${num}')" class="btn btn-outline btn-sm">⬇ Download Receipt</button>
+          </div>
+          <h4 style="margin-bottom:16px;">Application Timeline</h4>
+          <div>${timelineHTML}</div>
+          <div class="alert alert-info" style="margin-top:16px;">
+            You will receive SMS and email notifications for each status update.
+          </div>
+        </div>
+      `;
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function downloadReceipt(num) { alert('📄 Receipt downloaded for ' + num); }
+  </script>
+</body>
+</html>

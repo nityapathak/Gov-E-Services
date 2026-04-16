@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Our Developers - Gov E-Services Portal</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .dev-card { background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;text-align:center;transition:all var(--transition);position:relative;overflow:hidden; }
+    .dev-card::before { content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform var(--transition); }
+    .dev-card:hover { transform:translateY(-8px);box-shadow:var(--shadow-xl); }
+    .dev-card:hover::before { transform:scaleX(1); }
+    .dev-avatar { width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-light));display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;margin:0 auto 20px;overflow:hidden;border:4px solid var(--border);box-shadow:var(--shadow-md); }
+    .dev-avatar img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+    .skill-badge { display:inline-block;padding:4px 12px;border-radius:var(--radius-full);font-size:11.5px;font-weight:600;background:var(--bg);color:var(--text);margin:3px;transition:all var(--transition); }
+    .skill-badge:hover { background:var(--primary);color:#fff; }
+    .social-btn { width:38px;height:38px;border-radius:var(--radius-sm);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;color:var(--text);transition:all var(--transition);text-decoration:none; }
+    .social-btn:hover { background:var(--primary);color:#fff;transform:translateY(-2px); }
+    .tech-card { text-align:center;padding:20px;background:var(--bg);border-radius:var(--radius-md);transition:all var(--transition); }
+    .tech-card:hover { background:var(--primary);color:#fff;transform:translateY(-2px); }
+    .tech-card:hover p { color:rgba(255,255,255,0.8); }
+    .timeline-item { position:relative;padding-left:36px;margin-bottom:24px; }
+    .timeline-item::before { content:'';position:absolute;left:6px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid var(--surface);box-shadow:0 0 0 3px var(--border); }
+    .timeline-item::after { content:'';position:absolute;left:12px;top:20px;width:2px;height:calc(100% + 8px);background:var(--border); }
+    .timeline-item:last-child::after { display:none; }
+  </style>
+</head>
+<body>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>Built with ❤️ by Our Team</h1>
+      <p>Meet the talented team who designed and developed this comprehensive government e-services portal</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:600px;margin:32px auto 0;">
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-md);padding:16px;text-align:center;"><div style="font-size:1.8rem;font-weight:800;color:#fff;">25+</div><div style="font-size:12px;color:rgba(255,255,255,0.8);">Pages Built</div></div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-md);padding:16px;text-align:center;"><div style="font-size:1.8rem;font-weight:800;color:#fff;">500+</div><div style="font-size:12px;color:rgba(255,255,255,0.8);">Services</div></div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-md);padding:16px;text-align:center;"><div style="font-size:1.8rem;font-weight:800;color:#fff;">100%</div><div style="font-size:12px;color:rgba(255,255,255,0.8);">Responsive</div></div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:var(--radius-md);padding:16px;text-align:center;"><div style="font-size:1.8rem;font-weight:800;color:#fff;">24/7</div><div style="font-size:12px;color:rgba(255,255,255,0.8);">Available</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developers -->
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">OUR TEAM</span>
+        <h2>Development Team</h2>
+        <p>Skilled professionals dedicated to digital governance</p>
+      </div>
+      <div class="grid-3" id="developersGrid"></div>
+    </div>
+  </section>
+
+  <!-- Technologies -->
+  <section class="section" style="background:var(--surface);">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">TECH STACK</span>
+        <h2>Technologies We Used</h2>
+        <p>Modern tech stack for a robust platform</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;max-width:800px;margin:0 auto;">
+        <div class="tech-card"><div style="font-size:36px;margin-bottom:8px;">🌐</div><h4 style="font-size:13px;margin-bottom:4px;">HTML5</h4><p style="font-size:11px;">Structure</p></div>
+        <div class="tech-card"><div style="font-size:36px;margin-bottom:8px;">🎨</div><h4 style="font-size:13px;margin-bottom:4px;">CSS3</h4><p style="font-size:11px;">Styling</p></div>
+        <div class="tech-card"><div style="font-size:36px;margin-bottom:8px;">⚡</div><h4 style="font-size:13px;margin-bottom:4px;">JavaScript</h4><p style="font-size:11px;">Interactivity</p></div>
+        <div class="tech-card"><div style="font-size:36px;margin-bottom:8px;">🐘</div><h4 style="font-size:13px;margin-bottom:4px;">PHP</h4><p style="font-size:11px;">Backend</p></div>
+        <div class="tech-card"><div style="font-size:36px;margin-bottom:8px;">🗄️</div><h4 style="font-size:13px;margin-bottom:4px;">MySQL</h4><p style="font-size:11px;">Database</p></div>
+        <div class="tech-card"><div style="font-size:36px;margin-bottom:8px;">🎯</div><h4 style="font-size:13px;margin-bottom:4px;">Tailwind</h4><p style="font-size:11px;">Framework</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">JOURNEY</span>
+        <h2>Development Journey</h2>
+        <p>From concept to completion</p>
+      </div>
+      <div style="max-width:640px;margin:0 auto;">
+        <div class="timeline-item"><h4 style="margin-bottom:6px;">Phase 1: Planning & Design</h4><p>Researched user needs, designed UI/UX, and created wireframes for all major pages.</p></div>
+        <div class="timeline-item"><h4 style="margin-bottom:6px;">Phase 2: Core Development</h4><p>Built homepage, authentication system, user dashboard, and admin panel with modern design.</p></div>
+        <div class="timeline-item"><h4 style="margin-bottom:6px;">Phase 3: Feature Integration</h4><p>Added document upload, office locator, schemes portal, and notification system.</p></div>
+        <div class="timeline-item"><h4 style="margin-bottom:6px;">Phase 4: Enhancement</h4><p>Implemented responsive design, hero slider, and all services page.</p></div>
+        <div class="timeline-item"><h4 style="margin-bottom:6px;">Phase 5: Testing & Launch</h4><p>Comprehensive testing, bug fixes, optimization, and final deployment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="background:var(--primary);text-align:center;">
+    <div class="container">
+      <h2 style="color:#fff;margin-bottom:12px;">Want to Contribute?</h2>
+      <p style="color:rgba(255,255,255,0.8);margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto;">We're always looking for talented developers to help improve this platform and serve citizens better.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <a href="contact.html" class="btn" style="background:#fff;color:var(--primary);">📧 Get in Touch</a>
+        <a href="../../Main.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.5);color:#fff;">🏠 Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="gov-footer-bottom" style="margin-top:0;padding-top:0;border-top:none;justify-content:center;">
+        <span>© 2026 Gov E-Services Portal. All rights reserved. Made with ❤️ for Digital India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const developers = [
+      { name:'Team Member 1', role:'Full Stack Developer', avatar:'👨‍💻', image:'../../assets/img/team/member1.jpeg', bio:'Lead developer responsible for architecture, backend, and frontend development of the entire platform.', skills:['PHP','MySQL','JavaScript','HTML/CSS','Tailwind','API Development'], github:'#', linkedin:'https://www.linkedin.com/in/rao-rudra-09706a306', email:'24172012074@gnu.ac.in' },
+      { name:'Team Member 2', role:'Frontend Developer & Designer', avatar:'👩‍💻', image:'../../assets/img/team/member3.jpeg', bio:'Designed and developed beautiful, responsive user interfaces with modern animations.', skills:['HTML5','CSS3','JavaScript','UI/UX Design','Responsive Design','Tailwind'], github:'#', linkedin:'#', email:'24172012061@gnu.ac.in' },
+      { name:'Team Member 3', role:'Backend Developer & Database Specialist', avatar:'🧑‍💻', image:'../../assets/img/team/member2.jpeg', bio:'Built robust APIs, database architecture, and implemented security features for the platform.', skills:['PHP','MySQL','Database Design','Security','API Development','Optimization'], github:'#', linkedin:'#', email:'24172012066@gnu.ac.in' }
+    ];
+    document.getElementById('developersGrid').innerHTML = developers.map(d => `
+      <div class="dev-card">
+        <div class="dev-avatar">
+          <img src="${d.image}" alt="${d.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:44px;">${d.avatar}</div>
+        </div>
+        <h3 style="margin-bottom:4px;">${d.name}</h3>
+        <p style="color:var(--accent);font-weight:600;font-size:13px;margin-bottom:12px;">${d.role}</p>
+        <p style="font-size:13px;margin-bottom:16px;">${d.bio}</p>
+        <div style="margin-bottom:16px;">${d.skills.map(s=>`<span class="skill-badge">${s}</span>`).join('')}</div>
+        <div style="display:flex;justify-content:center;gap:8px;">
+          <a href="${d.github}" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="${d.linkedin}" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:${d.email}" class="social-btn" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>`).join('');
+  </script>
+</body>
+</html>

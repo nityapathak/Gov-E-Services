@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - Government e-Services Portal</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+  <script>
+    (function(){const u=localStorage.getItem('user');if(!u){alert('Please login to access your dashboard');window.location.href='../auth/login.html';}})();
+  </script>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><h1 id="welcomeMsg">My Dashboard</h1><p>Manage your applications, documents, and services</p></div>
+      <button onclick="logout()" class="btn btn-outline btn-sm" style="border-color:rgba(255,255,255,0.5);color:#fff;">Logout</button>
+    </div>
+  </section>
+
+  <div class="section-sm" style="background:var(--bg);">
+    <div class="container">
+      <!-- Stats -->
+      <div class="grid-4" style="margin-bottom:28px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+        <div class="stat-card"><div class="stat-icon stat-icon-accent">📊</div><div><div class="stat-value" id="totalApplications">0</div><div class="stat-label">Total Applications</div></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon-success">✅</div><div><div class="stat-value" id="approvedCount">0</div><div class="stat-label">Approved</div></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon-warning">⏳</div><div><div class="stat-value" id="pendingCount">0</div><div class="stat-label">Pending</div></div></div>
+        <div class="stat-card"><div class="stat-icon stat-icon-info">📄</div><div><div class="stat-value" id="documentsCount">0</div><div class="stat-label">Documents</div></div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;">
+        <!-- Main -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <!-- Applications -->
+          <div class="card">
+            <h3 style="margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);">📋 My Applications</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Application ID</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="applicationsTableBody">
+                  <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted);">No applications found. <a href="../public/all_services.html" style="color:var(--accent);">Apply for services</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Documents -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);">
+              <h3 style="margin:0;">📄 My Documents</h3>
+              <a href="upload_documents.html" class="btn btn-accent btn-sm">+ Upload</a>
+            </div>
+            <div id="myDocuments" style="text-align:center;padding:32px;color:var(--muted);">No documents uploaded. <a href="upload_documents.html" style="color:var(--accent);">Upload now</a></div>
+          </div>
+
+          <!-- Govt Messages -->
+          <div class="card">
+            <h3 style="margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);">📨 Messages from Government</h3>
+            <div id="governmentMessages" style="text-align:center;padding:24px;color:var(--muted);">No messages</div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <!-- Quick Actions -->
+          <div class="card">
+            <h3 style="margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);">⚡ Quick Actions</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <a href="../public/all_services.html" class="quick-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;text-align:center;text-decoration:none;transition:all var(--transition);display:block;"><div style="font-size:28px;margin-bottom:6px;">🔍</div><div style="font-size:12px;font-weight:600;color:var(--text);">Browse Services</div></a>
+              <a href="application_tracking.html" class="quick-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;text-align:center;text-decoration:none;transition:all var(--transition);display:block;"><div style="font-size:28px;margin-bottom:6px;">📍</div><div style="font-size:12px;font-weight:600;color:var(--text);">Track App</div></a>
+              <a href="upload_documents.html" class="quick-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;text-align:center;text-decoration:none;transition:all var(--transition);display:block;"><div style="font-size:28px;margin-bottom:6px;">📤</div><div style="font-size:12px;font-weight:600;color:var(--text);">Upload Docs</div></a>
+              <a href="payment_gateway.html" class="quick-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;text-align:center;text-decoration:none;transition:all var(--transition);display:block;"><div style="font-size:28px;margin-bottom:6px;">💳</div><div style="font-size:12px;font-weight:600;color:var(--text);">Payments</div></a>
+              <a href="../public/all_schemes.html" class="quick-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;text-align:center;text-decoration:none;transition:all var(--transition);display:block;"><div style="font-size:28px;margin-bottom:6px;">🎯</div><div style="font-size:12px;font-weight:600;color:var(--text);">Schemes</div></a>
+              <a href="../public/jobs_recruitment.html" class="quick-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;text-align:center;text-decoration:none;transition:all var(--transition);display:block;"><div style="font-size:28px;margin-bottom:6px;">💼</div><div style="font-size:12px;font-weight:600;color:var(--text);">Find Jobs</div></a>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);">
+              <h3 style="margin:0;">🔔 Notifications</h3>
+              <button onclick="markAllRead()" style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;font-weight:600;">Mark all read</button>
+            </div>
+            <div id="notificationsList" style="max-height:320px;overflow-y:auto;"><div style="text-align:center;padding:20px;color:var(--muted);">No new notifications</div></div>
+          </div>
+
+          <!-- Profile -->
+          <div class="card">
+            <h3 style="margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--accent);">👤 Profile</h3>
+            <div style="font-size:13px;display:flex;flex-direction:column;gap:10px;">
+              <div><span style="font-weight:600;color:var(--text);">Email:</span><div id="userEmail" style="color:var(--text-secondary);margin-top:2px;">-</div></div>
+              <div><span style="font-weight:600;color:var(--text);">Member Since:</span><div id="memberSince" style="color:var(--text-secondary);margin-top:2px;">-</div></div>
+              <div><span style="font-weight:600;color:var(--text);">Last Login:</span><div style="color:var(--text-secondary);margin-top:2px;">Just now</div></div>
+            </div>
+            <button onclick="editProfile()" class="btn btn-outline btn-sm w-full" style="margin-top:14px;justify-content:center;">Edit Profile</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="gov-footer-bottom" style="margin-top:0;padding-top:0;border-top:none;justify-content:center;">
+        <span>© 2026 Government of India. All Rights Reserved.</span>
+        <div style="display:flex;gap:16px;"><a href="../public/privacy-policy.html">Privacy Policy</a><a href="../public/terms-conditions.html">Terms</a><a href="../public/contact.html">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let userData = { name:'Guest', email:'', applications:[], documents:[], notifications:[], messages:[] };
+
+    function loadUserData() {
+      const user = localStorage.getItem('user');
+      if (user) {
+        const u = JSON.parse(user);
+        userData.email = u.email || '';
+        userData.name = u.name || (u.email ? u.email.split('@')[0] : 'User');
+        document.getElementById('welcomeMsg').textContent = 'Welcome, ' + userData.name;
+        document.getElementById('userEmail').textContent = userData.email;
+        document.getElementById('memberSince').textContent = u.created_at ? new Date(u.created_at).toLocaleDateString('en-IN') : 'Today';
+        if (u.id) { loadApplications(u.id); loadDocuments(u.id); loadNotifications(u.id); }
+        else { loadSampleData(); }
+      }
+    }
+
+    function loadSampleData() {
+      userData.applications = [
+        { id:'APP001', service:'Aadhaar Card', date:'2024-03-01', status:'approved', trackingUrl:'application_tracking.html?id=APP001' },
+        { id:'APP002', service:'PAN Card', date:'2024-03-05', status:'pending', trackingUrl:'application_tracking.html?id=APP002' },
+        { id:'APP003', service:'Passport', date:'2024-03-07', status:'processing', trackingUrl:'application_tracking.html?id=APP003' }
+      ];
+      userData.documents = [
+        { id:1, document_type:'Aadhaar Card', document_name:'aadhaar.pdf', status:'approved', uploaded_at:'2024-03-01', admin_remarks:'Verified successfully' },
+        { id:2, document_type:'PAN Card', document_name:'pan.pdf', status:'pending', uploaded_at:'2024-03-05', admin_remarks:null }
+      ];
+      userData.notifications = [
+        { id:1, title:'Application Approved', message:'Your Aadhaar Card application has been approved', read:false, created_at:'2024-03-08T10:30:00' },
+        { id:2, title:'Document Required', message:'Please upload address proof for PAN Card application', read:false, created_at:'2024-03-07T14:20:00' },
+        { id:3, title:'Payment Received', message:'Payment of ₹500 received for Passport application', read:true, created_at:'2024-03-06T09:15:00' }
+      ];
+      userData.messages = [
+        { id:1, title:'New Scheme Launched', message:'PM Kisan Samman Nidhi - Apply now for farmer benefits', date:'2024-03-08', priority:'high' },
+        { id:2, title:'System Maintenance', message:'Portal will be under maintenance on 15th March from 2 AM to 6 AM', date:'2024-03-07', priority:'medium' }
+      ];
+      renderAll();
+    }
+
+    function loadApplications(userId) {
+      fetch(`../../api/user/get_documents.php?user_id=${userId}`).then(r=>r.json()).then(d=>{if(d.success)userData.applications=d.applications||[];renderAll();}).catch(()=>{loadSampleData();});
+    }
+    function loadDocuments(userId) {
+      fetch(`../../api/user/get_documents.php?user_id=${userId}`).then(r=>r.json()).then(d=>{if(d.success&&d.documents)userData.documents=d.documents;renderDocuments();updateStats();}).catch(()=>{});
+    }
+    function loadNotifications(userId) {
+      fetch(`../../api/admin/get_notifications.php?user_id=${userId}`).then(r=>r.json()).then(d=>{if(d.success&&d.notifications)userData.notifications=d.notifications;renderNotifications();updateStats();}).catch(()=>{});
+      loadSampleMessages();
+    }
+    function loadSampleMessages() {
+      userData.messages = [
+        { id:1, title:'New Scheme Launched', message:'PM Kisan Samman Nidhi - Apply now for farmer benefits', date:'2024-03-08', priority:'high' },
+        { id:2, title:'System Maintenance', message:'Portal will be under maintenance on 15th March from 2 AM to 6 AM', date:'2024-03-07', priority:'medium' }
+      ];
+      renderMessages();
+    }
+
+    function renderAll() { renderApplications(); renderDocuments(); renderNotifications(); renderMessages(); updateStats(); }
+
+    function renderApplications() {
+      const tbody = document.getElementById('applicationsTableBody');
+      if (!userData.applications.length) { tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted);">No applications found. <a href="../public/all_services.html" style="color:var(--accent);">Apply for services</a></td></tr>'; return; }
+      tbody.innerHTML = userData.applications.map(a => `<tr><td><strong>${a.id}</strong></td><td>${a.service}</td><td>${new Date(a.date).toLocaleDateString('en-IN')}</td><td><span class="badge badge-${a.status==='approved'?'approved':a.status==='pending'?'pending':a.status==='rejected'?'rejected':'processing'}">${a.status.charAt(0).toUpperCase()+a.status.slice(1)}</span></td><td><a href="${a.trackingUrl}" style="color:var(--accent);font-weight:600;">Track →</a></td></tr>`).join('');
+    }
+
+    function renderDocuments() {
+      const c = document.getElementById('myDocuments');
+      if (!userData.documents.length) { c.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted);">No documents uploaded. <a href="upload_documents.html" style="color:var(--accent);">Upload now</a></div>'; return; }
+      c.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Document Type</th><th>File Name</th><th>Upload Date</th><th>Status</th></tr></thead><tbody>${userData.documents.map(d=>`<tr><td><strong>${d.document_type}</strong></td><td>${d.document_name}</td><td>${new Date(d.uploaded_at).toLocaleDateString('en-IN')}</td><td><span class="badge badge-${d.status==='approved'?'approved':d.status==='pending'?'pending':'rejected'}">${d.status.charAt(0).toUpperCase()+d.status.slice(1)}</span></td></tr>${d.admin_remarks?`<tr><td colspan="4" style="background:var(--bg);font-size:12px;color:var(--text-secondary);"><strong>Remarks:</strong> ${d.admin_remarks}</td></tr>`:''}`).join('')}</tbody></table></div>`;
+    }
+
+    function renderNotifications() {
+      const c = document.getElementById('notificationsList');
+      if (!userData.notifications.length) { c.innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);">No new notifications</div>'; return; }
+      c.innerHTML = userData.notifications.map(n => `<div style="background:${n.read?'var(--bg)':'var(--accent-light)'};border-left:4px solid ${n.read?'var(--border)':'var(--accent)'};padding:12px;margin-bottom:8px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;cursor:pointer;" onclick="markAsRead(${n.id})"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="font-size:13px;">${n.title}</strong>${!n.read?'<span style="width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;flex-shrink:0;margin-top:4px;"></span>':''}</div><div style="font-size:12.5px;color:var(--text-secondary);">${n.message}</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">${getTimeAgo(new Date(n.created_at))}</div></div>`).join('');
+    }
+
+    function renderMessages() {
+      const c = document.getElementById('governmentMessages');
+      if (!userData.messages.length) { c.innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);">No messages</div>'; return; }
+      const colors = { high:'var(--danger)', medium:'var(--warning)', low:'var(--success)' };
+      c.innerHTML = userData.messages.map(m => `<div style="background:var(--bg);border-left:4px solid ${colors[m.priority]||'var(--border)'};padding:12px;margin-bottom:8px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="font-size:13px;">${m.title}</strong><span style="font-size:11px;color:var(--muted);">${new Date(m.date).toLocaleDateString('en-IN')}</span></div><div style="font-size:12.5px;color:var(--text-secondary);">${m.message}</div></div>`).join('');
+    }
+
+    function updateStats() {
+      document.getElementById('totalApplications').textContent = userData.applications.length;
+      document.getElementById('approvedCount').textContent = userData.applications.filter(a=>a.status==='approved').length;
+      document.getElementById('pendingCount').textContent = userData.applications.filter(a=>a.status==='pending').length;
+      document.getElementById('documentsCount').textContent = userData.documents.length;
+    }
+
+    function getTimeAgo(d) {
+      const s=Math.floor((new Date()-d)/1000);
+      if(s<60)return'Just now';if(s<3600)return Math.floor(s/60)+'m ago';
+      if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';
+    }
+
+    function markAsRead(id) { const n=userData.notifications.find(x=>x.id===id);if(n){n.read=true;renderNotifications();} }
+    function markAllRead() { userData.notifications.forEach(n=>n.read=true);renderNotifications(); }
+    function editProfile() { alert('Profile editing feature coming soon!'); }
+    function logout() { if(confirm('Are you sure you want to logout?')){localStorage.removeItem('user');window.location.href='../auth/login.html';} }
+
+    document.addEventListener('DOMContentLoaded', loadUserData);
+  </script>
+</body>
+</html>

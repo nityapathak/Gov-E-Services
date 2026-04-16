@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Gov E-Services</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>📞 Get in Touch</h1>
+      <p>Have questions? We'd love to hear from you. Send us a message!</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <!-- Contact Cards -->
+      <div class="grid-4" style="margin-bottom:40px;">
+        <div class="card" style="text-align:center;border-top:4px solid var(--info);">
+          <div style="width:52px;height:52px;background:#E0F2FE;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;">📞</div>
+          <h3 style="font-size:14px;margin-bottom:4px;">Call Us</h3>
+          <p style="font-size:12px;margin-bottom:8px;">Mon-Fri 9am-6pm</p>
+          <a href="tel:+918849397045" style="color:var(--primary);font-weight:700;font-size:13px;">+91 88493-97045</a>
+        </div>
+        <div class="card" style="text-align:center;border-top:4px solid var(--success);">
+          <div style="width:52px;height:52px;background:#DCFCE7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;">📧</div>
+          <h3 style="font-size:14px;margin-bottom:4px;">Email Us</h3>
+          <p style="font-size:12px;margin-bottom:8px;">24/7 Support</p>
+          <a href="mailto:rudrarao429@gmail.com" style="color:var(--primary);font-weight:700;font-size:12px;word-break:break-all;">rudrarao429@gmail.com</a>
+        </div>
+        <div class="card" style="text-align:center;border-top:4px solid var(--accent);">
+          <div style="width:52px;height:52px;background:var(--accent-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;">💬</div>
+          <h3 style="font-size:14px;margin-bottom:4px;">Live Chat</h3>
+          <p style="font-size:12px;margin-bottom:8px;">Available Now</p>
+          <button onclick="alert('Live chat coming soon!')" style="color:var(--primary);font-weight:700;font-size:13px;background:none;border:none;cursor:pointer;">Start Chat</button>
+        </div>
+        <div class="card" style="text-align:center;border-top:4px solid var(--primary);">
+          <div style="width:52px;height:52px;background:#EEF2FF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;">📍</div>
+          <h3 style="font-size:14px;margin-bottom:4px;">Visit Us</h3>
+          <p style="font-size:12px;margin-bottom:8px;">Main Office</p>
+          <p style="color:var(--primary);font-weight:700;font-size:13px;">New Delhi, India</p>
+        </div>
+      </div>
+
+      <!-- Form & Info -->
+      <div class="grid-2" style="gap:32px;">
+        <div class="card">
+          <h3 style="margin-bottom:20px;">Send us a Message</h3>
+          <form id="contactForm">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0;">
+              <div class="form-group">
+                <label class="form-label">First Name *</label>
+                <input type="text" id="firstName" class="form-input" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name *</label>
+                <input type="text" id="lastName" class="form-input" placeholder="Doe" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" id="email" class="form-input" placeholder="john.doe@example.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject *</label>
+              <select id="subject" class="form-select" required>
+                <option value="">Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="support">Technical Support</option>
+                <option value="feedback">Feedback</option>
+                <option value="complaint">Complaint</option>
+                <option value="suggestion">Suggestion</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message *</label>
+              <textarea id="message" class="form-textarea" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center;padding:12px;">Send Message →</button>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card">
+            <h3 style="margin-bottom:16px;">🕐 Office Hours</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--bg);border-radius:var(--radius-sm);"><span style="font-weight:600;font-size:13px;">Monday - Friday</span><span style="color:var(--success);font-weight:700;font-size:13px;">9:00 AM - 6:00 PM</span></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--bg);border-radius:var(--radius-sm);"><span style="font-weight:600;font-size:13px;">Saturday</span><span style="color:var(--success);font-weight:700;font-size:13px;">10:00 AM - 4:00 PM</span></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--bg);border-radius:var(--radius-sm);"><span style="font-weight:600;font-size:13px;">Sunday</span><span style="color:var(--danger);font-weight:700;font-size:13px;">Closed</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:16px;">📍 Main Office</h3>
+            <p style="font-size:13px;margin-bottom:8px;"><strong>Government of India</strong><br>Ministry of Electronics & IT<br>Electronics Niketan, 6 CGO Complex<br>Lodhi Road, New Delhi - 110003</p>
+            <p style="font-size:13px;margin-bottom:4px;">Toll Free: <a href="tel:1800111555" style="color:var(--primary);font-weight:700;">1800-111-555</a></p>
+            <p style="font-size:13px;">Email: <a href="mailto:support@gov.in" style="color:var(--primary);font-weight:700;">support@gov.in</a></p>
+          </div>
+          <!-- FAQ -->
+          <div class="card">
+            <h3 style="margin-bottom:16px;">❓ FAQ</h3>
+            <div id="faqList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="gov-footer-bottom" style="margin-top:0;padding-top:0;border-top:none;justify-content:center;">
+        <span>© 2026 Gov E-Services Portal | All Rights Reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const n = document.createElement('div');
+      n.className = 'alert alert-success';
+      n.style.cssText = 'position:fixed;top:20px;right:20px;z-index:9999;max-width:360px;';
+      n.textContent = '✅ Message sent successfully! We will get back to you soon.';
+      document.body.appendChild(n);
+      setTimeout(() => n.remove(), 4000);
+      this.reset();
+    });
+
+    const faqs = [
+      { q: 'How can I track my application status?', a: 'Visit the Application Tracking page and enter your application ID and registered mobile number.' },
+      { q: 'What documents do I need?', a: 'Generally, you need identity proof (Aadhaar/PAN), address proof, and service-specific documents.' },
+      { q: 'How long does processing take?', a: 'Most applications are processed within 7-15 working days. You\'ll receive SMS/email updates.' },
+      { q: 'Is my personal information secure?', a: 'Yes, we use industry-standard encryption to protect your data.' }
+    ];
+    const faqList = document.getElementById('faqList');
+    faqs.forEach((f, i) => {
+      faqList.innerHTML += `
+        <div style="border-bottom:1px solid var(--border);padding-bottom:8px;">
+          <button onclick="toggleFAQ(${i})" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:center;padding:4px 0;">
+            ${f.q} <span id="faq-icon-${i}" style="font-size:16px;transition:transform 0.2s;">▼</span>
+          </button>
+          <div id="faq-ans-${i}" style="display:none;font-size:12.5px;color:var(--text-secondary);padding-top:6px;">${f.a}</div>
+        </div>`;
+    });
+    function toggleFAQ(i) {
+      const ans = document.getElementById('faq-ans-'+i), icon = document.getElementById('faq-icon-'+i);
+      const open = ans.style.display === 'none';
+      ans.style.display = open ? 'block' : 'none';
+      icon.style.transform = open ? 'rotate(180deg)' : '';
+    }
+  </script>
+</body>
+</html>

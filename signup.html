@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | Gov E-Services</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="background:var(--bg);">
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Create New Account</h1>
+      <p>Register to access government services and schemes</p>
+    </div>
+  </section>
+
+  <div class="section-sm">
+    <div class="container" style="max-width:680px;">
+      <div id="message" style="display:none;margin-bottom:20px;"></div>
+
+      <div class="card">
+        <form id="signupForm">
+          <h3 style="margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);">Personal Information</h3>
+          <div class="form-group">
+            <label class="form-label">Full Name <span style="color:var(--danger);">*</span></label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name as per government ID" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span style="color:var(--danger);">*</span></label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com" required />
+            <p style="font-size:12px;color:var(--muted);margin-top:4px;">We'll send verification link to this email</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile Number <span style="color:var(--danger);">*</span></label>
+            <input type="tel" id="mobile" name="mobile" class="form-input" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Aadhaar Number <span style="color:var(--muted);font-weight:400;">(Optional)</span></label>
+            <input type="text" id="aadhaar" name="aadhaar" class="form-input" placeholder="12-digit Aadhaar number" maxlength="12" pattern="[0-9]{12}" />
+          </div>
+
+          <h3 style="margin:24px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border);">Security</h3>
+          <div class="form-group">
+            <label class="form-label">Password <span style="color:var(--danger);">*</span></label>
+            <div style="position:relative;">
+              <input type="password" id="password" name="password" class="form-input" placeholder="Minimum 6 characters" minlength="6" required style="padding-right:44px;" />
+              <button type="button" onclick="togglePwd('password','icon1')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);"><i class="fas fa-eye" id="icon1"></i></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password <span style="color:var(--danger);">*</span></label>
+            <div style="position:relative;">
+              <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Re-enter your password" minlength="6" required style="padding-right:44px;" />
+              <button type="button" onclick="togglePwd('confirmPassword','icon2')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);"><i class="fas fa-eye" id="icon2"></i></button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;">
+              <input type="checkbox" id="terms" required style="margin-top:2px;flex-shrink:0;" />
+              <span>I agree to the <a href="../public/terms-conditions.html" style="color:var(--primary);">Terms & Conditions</a> and <a href="../public/privacy-policy.html" style="color:var(--primary);">Privacy Policy</a> of Gov E-Services Portal</span>
+            </label>
+          </div>
+
+          <button type="submit" id="signupBtn" class="btn btn-primary w-full" style="justify-content:center;padding:12px;font-size:15px;">
+            <span id="btnText">Create Account</span>
+          </button>
+
+          <div style="text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--text-secondary);">
+            Already have an account? <a href="login.html" style="color:var(--primary);font-weight:600;">Login here</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="alert alert-info" style="margin-top:20px;">
+        <div>
+          <strong>Important Information</strong>
+          <ul style="margin-top:8px;padding-left:16px;font-size:12.5px;line-height:1.8;">
+            <li>All fields marked with * are mandatory</li>
+            <li>Your email and mobile number will be used for account verification</li>
+            <li>Keep your password secure and do not share it with anyone</li>
+            <li>For assistance, contact our helpline: +91 99986 92224</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="gov-footer-bottom" style="margin-top:0;padding-top:0;border-top:none;justify-content:center;">
+        <span>© 2026 Government of India | Gov E-Services Portal | All Rights Reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function togglePwd(id, iconId) {
+      const inp = document.getElementById(id), icon = document.getElementById(iconId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      icon.className = inp.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+    }
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('signupBtn'), txt = document.getElementById('btnText'), msg = document.getElementById('message');
+      const password = document.getElementById('password').value, confirmPassword = document.getElementById('confirmPassword').value;
+      if (password !== confirmPassword) { showMsg('Passwords do not match.', 'danger'); return; }
+      const mobile = document.getElementById('mobile').value;
+      if (!/^[0-9]{10}$/.test(mobile)) { showMsg('Please enter a valid 10-digit mobile number.', 'danger'); return; }
+      const aadhaar = document.getElementById('aadhaar').value;
+      if (aadhaar && !/^[0-9]{12}$/.test(aadhaar)) { showMsg('Please enter a valid 12-digit Aadhaar number.', 'danger'); return; }
+      btn.disabled = true; txt.textContent = 'Creating account...';
+      const formData = { name: document.getElementById('name').value, email: document.getElementById('email').value, mobile, aadhaar, password, confirmPassword };
+      try {
+        const r = await fetch('../../api/auth/signup_handler.php', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(formData) });
+        const d = await r.json();
+        if (d.success) {
+          showMsg(d.message, 'success');
+          localStorage.setItem('user', JSON.stringify(d.data.user));
+          setTimeout(() => { window.location.href = '../user/user_dashboard.html'; }, 1500);
+        } else { showMsg(d.message, 'danger'); btn.disabled = false; txt.textContent = 'Create Account'; }
+      } catch (err) { showMsg('Connection error. Please check if the server is running.', 'danger'); btn.disabled = false; txt.textContent = 'Create Account'; }
+    });
+    function showMsg(text, type) {
+      const msg = document.getElementById('message');
+      msg.className = 'alert alert-' + type;
+      msg.textContent = text; msg.style.display = 'flex';
+      setTimeout(() => { msg.style.display = 'none'; }, 5000);
+      msg.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+  </script>
+</body>
+</html>

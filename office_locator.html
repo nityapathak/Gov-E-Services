@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Locator | Gov E-Services</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <style>
+    #map { height: 480px; width: 100%; border-radius: var(--radius-md); }
+    .office-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: all var(--transition);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .office-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .map-sidebar {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  </style>
+</head>
+<body>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <section class="page-hero">
+    <div class="container text-center">
+      <h1>📍 Government Office Locator</h1>
+      <p>Find nearby government offices by district or your current location</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+
+      <!-- Search -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="grid-3" style="gap:16px;margin-bottom:16px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">State</label>
+            <select id="stateSelect" class="form-select">
+              <option value="">Choose State</option>
+              <option>Gujarat</option><option>Maharashtra</option><option>Delhi</option>
+              <option>Karnataka</option><option>Tamil Nadu</option><option>Uttar Pradesh</option>
+              <option>Rajasthan</option><option>West Bengal</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">District</label>
+            <select id="districtSelect" class="form-select">
+              <option value="">Choose District</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Office Type</label>
+            <select id="officeType" class="form-select">
+              <option value="government office">All Government Offices</option>
+              <option value="post office">Post Office</option>
+              <option value="police station">Police Station</option>
+              <option value="municipal office">Municipal Office</option>
+              <option value="tehsil office">Tehsil Office</option>
+              <option value="district collectorate">District Collectorate</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button onclick="searchOffices()" class="btn btn-primary">🔍 Search Offices</button>
+          <button onclick="useCurrentLocation()" class="btn btn-accent">📍 Use My Location</button>
+        </div>
+      </div>
+
+      <!-- Map + List -->
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:20px;">
+        <div class="card" style="padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;">Map View</h3>
+            <span id="resultsCount" class="badge badge-primary">0 offices found</span>
+          </div>
+          <div id="mapLoading" style="display:none;height:480px;background:var(--bg);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+            <div class="spinner"></div>
+            <p style="font-size:13px;">Loading map...</p>
+          </div>
+          <div id="map"></div>
+        </div>
+
+        <div class="map-sidebar">
+          <div class="card">
+            <h4 style="margin-bottom:14px;">Nearby Offices</h4>
+            <div id="officeList">
+              <div style="text-align:center;padding:32px 16px;color:var(--muted);">
+                <div style="font-size:36px;margin-bottom:8px;">🗺️</div>
+                <p style="font-size:13px;">Search by district or use your location</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="grid-4">
+        <div><h4>Gov E-Services</h4><p style="font-size:13px;">Digital platform for citizen services in India.</p></div>
+        <div><h4>Quick Links</h4><a href="../../Main.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+        <div><h4>Services</h4><a href="all_services_updated.html">All Services</a><a href="all_schemes.html">Schemes</a><a href="state_services.html">State Services</a></div>
+        <div><h4>Contact</h4><p style="font-size:13px;">Mahesana, Gujarat</p><p style="font-size:13px;">+91 99986 92224</p></div>
+      </div>
+      <div class="gov-footer-bottom"><span>© 2026 Gov E-Services Portal | All Rights Reserved</span></div>
+    </div>
+  </footer>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+  <script>
+    let map, markers = [], infoWindows = [], service, userLocation = null;
+
+    const districtsByState = {
+      'Gujarat': ['Ahmedabad','Surat','Vadodara','Rajkot','Bhavnagar','Jamnagar','Gandhinagar','Mehsana'],
+      'Maharashtra': ['Mumbai','Pune','Nagpur','Thane','Nashik','Aurangabad','Solapur','Kolhapur'],
+      'Delhi': ['Central Delhi','North Delhi','South Delhi','East Delhi','West Delhi','New Delhi'],
+      'Karnataka': ['Bangalore','Mysore','Hubli','Mangalore','Belgaum','Gulbarga','Davangere'],
+      'Tamil Nadu': ['Chennai','Coimbatore','Madurai','Tiruchirappalli','Salem','Tirunelveli'],
+      'Uttar Pradesh': ['Lucknow','Kanpur','Ghaziabad','Agra','Varanasi','Meerut','Allahabad'],
+      'Rajasthan': ['Jaipur','Jodhpur','Kota','Bikaner','Ajmer','Udaipur','Bhilwara'],
+      'West Bengal': ['Kolkata','Howrah','Durgapur','Asansol','Siliguri','Bardhaman']
+    };
+
+    const sampleOffices = [
+      { name:'District Collectorate Office', address:'Civil Lines, Ahmedabad, Gujarat', phone:'+91-79-2754-2000', hours:'Mon-Fri: 10:00 AM - 5:00 PM', type:'District Collectorate', lat:23.0225, lng:72.5714 },
+      { name:'Municipal Corporation Office', address:'Usmanpura, Ahmedabad, Gujarat', phone:'+91-79-2754-3000', hours:'Mon-Sat: 9:00 AM - 6:00 PM', type:'Municipal Office', lat:23.0395, lng:72.5693 },
+      { name:'Tehsil Office', address:'Maninagar, Ahmedabad, Gujarat', phone:'+91-79-2546-7890', hours:'Mon-Fri: 10:30 AM - 5:30 PM', type:'Tehsil Office', lat:23.0050, lng:72.5950 }
+    ];
+
+    function initMap(lat = 23.0225, lng = 72.5714) {
+      map = new google.maps.Map(document.getElementById('map'), { center:{lat,lng}, zoom:12 });
+      service = new google.maps.places.PlacesService(map);
+    }
+
+    document.getElementById('stateSelect').addEventListener('change', function() {
+      const d = document.getElementById('districtSelect');
+      d.innerHTML = '<option value="">Choose District</option>';
+      (districtsByState[this.value] || []).forEach(dist => {
+        const o = document.createElement('option'); o.value = dist; o.textContent = dist; d.appendChild(o);
+      });
+    });
+
+    function searchOffices() {
+      const state = document.getElementById('stateSelect').value;
+      const district = document.getElementById('districtSelect').value;
+      const type = document.getElementById('officeType').value;
+      if (!state || !district) { showNotification('danger', 'Please select both state and district'); return; }
+      showLoading(true); clearMarkers();
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ address:`${district}, ${state}, India` }, (results, status) => {
+        if (status === 'OK' && results[0]) {
+          const loc = results[0].geometry.location;
+          map.setCenter(loc); map.setZoom(13);
+          service.nearbySearch({ location:loc, radius:5000, keyword:type, type:['local_government_office'] }, (res, st) => {
+            showLoading(false);
+            if (st === google.maps.places.PlacesServiceStatus.OK) displayResults(res);
+            else displaySampleData(loc);
+          });
+        } else { showLoading(false); showNotification('danger', 'Location not found. Try another district.'); }
+      });
+    }
+
+    function useCurrentLocation() {
+      if (!navigator.geolocation) { showNotification('danger', 'Geolocation not supported'); return; }
+      showLoading(true);
+      navigator.geolocation.getCurrentPosition(pos => {
+        userLocation = { lat:pos.coords.latitude, lng:pos.coords.longitude };
+        map.setCenter(userLocation); map.setZoom(14);
+        new google.maps.Marker({ position:userLocation, map, icon:{ path:google.maps.SymbolPath.CIRCLE, scale:10, fillColor:'var(--primary)', fillOpacity:1, strokeColor:'#fff', strokeWeight:2 }, title:'Your Location' });
+        service.nearbySearch({ location:userLocation, radius:5000, keyword:document.getElementById('officeType').value, type:['local_government_office'] }, (res, st) => {
+          showLoading(false);
+          if (st === google.maps.places.PlacesServiceStatus.OK) displayResults(res);
+          else displaySampleData(userLocation);
+        });
+      }, () => { showLoading(false); showNotification('danger', 'Unable to get location. Enable location services.'); });
+    }
+
+    function displayResults(places) {
+      clearMarkers();
+      const list = document.getElementById('officeList');
+      list.innerHTML = '';
+      if (!places.length) { list.innerHTML='<div style="text-align:center;padding:24px;color:var(--muted);">No offices found</div>'; document.getElementById('resultsCount').textContent='0 offices found'; return; }
+      document.getElementById('resultsCount').textContent = `${places.length} offices found`;
+      places.forEach((place, i) => {
+        const marker = new google.maps.Marker({ position:place.geometry.location, map, title:place.name, animation:google.maps.Animation.DROP });
+        markers.push(marker);
+        service.getDetails({ placeId:place.place_id }, (details, st) => {
+          if (st === google.maps.places.PlacesServiceStatus.OK) {
+            const phone = details.formatted_phone_number || 'Not available';
+            const hours = details.opening_hours ? (details.opening_hours.isOpen() ? 'Open Now' : 'Closed') : 'Hours not available';
+            const address = details.formatted_address || place.vicinity;
+            const iw = new google.maps.InfoWindow({ content:infoContent(place.name, address, phone, hours) });
+            infoWindows.push(iw);
+            marker.addListener('click', () => { closeAllInfoWindows(); iw.open(map, marker); });
+            addToList(place.name, address, phone, hours, i, details.opening_hours);
+          }
+        });
+      });
+    }
+
+    function displaySampleData(location) {
+      clearMarkers();
+      document.getElementById('officeList').innerHTML = '';
+      document.getElementById('resultsCount').textContent = `${sampleOffices.length} offices found`;
+      sampleOffices.forEach((o, i) => {
+        const marker = new google.maps.Marker({ position:{lat:o.lat,lng:o.lng}, map, title:o.name, animation:google.maps.Animation.DROP });
+        markers.push(marker);
+        const iw = new google.maps.InfoWindow({ content:infoContent(o.name, o.address, o.phone, o.hours) });
+        infoWindows.push(iw);
+        marker.addListener('click', () => { closeAllInfoWindows(); iw.open(map, marker); });
+        addToList(o.name, o.address, o.phone, o.hours, i, null);
+      });
+    }
+
+    function infoContent(name, address, phone, hours) {
+      return `<div style="padding:10px;max-width:240px;font-family:Inter,sans-serif;"><strong style="font-size:14px;">${name}</strong><p style="font-size:12px;margin:6px 0;">📍 ${address}</p><p style="font-size:12px;margin:4px 0;">📞 ${phone}</p><p style="font-size:12px;">🕒 ${hours}</p></div>`;
+    }
+
+    function addToList(name, address, phone, hours, index, openingHours) {
+      const list = document.getElementById('officeList');
+      const isOpen = openingHours ? openingHours.isOpen() : null;
+      const badge = isOpen !== null ? `<span class="badge ${isOpen?'badge-approved':'badge-rejected'}">${isOpen?'Open':'Closed'}</span>` : '';
+      const card = document.createElement('div');
+      card.className = 'office-card';
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h4 style="font-size:13px;margin:0;flex:1;">${name}</h4>${badge}
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">📍 ${address}</p>
+        <p style="font-size:12px;margin-bottom:4px;">📞 <a href="tel:${phone}" style="color:var(--primary);font-weight:600;">${phone}</a></p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">🕒 ${hours}</p>
+        <button onclick="showOnMap(${index})" class="btn btn-primary btn-sm w-full" style="justify-content:center;">Show on Map</button>
+      `;
+      list.appendChild(card);
+    }
+
+    function showOnMap(i) {
+      if (markers[i]) { map.setCenter(markers[i].getPosition()); map.setZoom(16); closeAllInfoWindows(); if(infoWindows[i]) infoWindows[i].open(map, markers[i]); markers[i].setAnimation(google.maps.Animation.BOUNCE); setTimeout(()=>markers[i].setAnimation(null),2000); }
+    }
+
+    function clearMarkers() { markers.forEach(m=>m.setMap(null)); markers=[]; infoWindows=[]; }
+    function closeAllInfoWindows() { infoWindows.forEach(iw=>iw.close()); }
+
+    function showLoading(show) {
+      document.getElementById('map').style.display = show ? 'none' : 'block';
+      document.getElementById('mapLoading').style.display = show ? 'flex' : 'none';
+    }
+
+    function showNotification(type, msg) {
+      const n = document.createElement('div');
+      n.className = `alert alert-${type}`;
+      n.style.cssText = 'position:fixed;top:20px;right:20px;z-index:9999;max-width:380px;';
+      n.textContent = msg;
+      document.body.appendChild(n);
+      setTimeout(() => n.remove(), 4000);
+    }
+
+    window.onload = () => initMap();
+  </script>
+</body>
+</html>

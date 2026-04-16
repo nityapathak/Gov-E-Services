@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services & Schemes Portal | Gov E-Services</title>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <style>
+    .tab-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 72px;
+      z-index: 40;
+    }
+    .tab-bar .container { display: flex; overflow-x: auto; }
+    .tab-btn {
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--accent); }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .item-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .item-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .state-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--primary); }
+    .state-card img { width: 80px; height: 80px; object-fit: contain; margin: 0 auto 12px; display: block; }
+  </style>
+</head>
+<body>
+  <script src="../../assets/js/navbar.js"></script>
+
+  <div class="tab-bar">
+    <div class="container">
+      <button onclick="switchTab('services')" class="tab-btn active" data-tab="services">🏛️ All Services</button>
+      <button onclick="switchTab('schemes')" class="tab-btn" data-tab="schemes">🎯 All Schemes</button>
+      <button onclick="switchTab('states')" class="tab-btn" data-tab="states">🗺️ State Services</button>
+    </div>
+  </div>
+
+  <!-- Services Tab -->
+  <div id="services-tab" class="tab-content active">
+    <section class="page-hero">
+      <div class="container text-center">
+        <h1>All Government Services</h1>
+        <p>Access 50+ essential government services from one place</p>
+        <div style="max-width:560px;margin:20px auto 0;">
+          <input type="text" id="searchServices" placeholder="Search for services (e.g., Aadhaar, Passport, PAN Card...)"
+            class="form-input" style="border-radius:var(--radius-full);padding:12px 20px;"
+            onkeyup="filterItems('services')" />
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div id="servicesGrid" class="grid-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Schemes Tab -->
+  <div id="schemes-tab" class="tab-content">
+    <section class="page-hero" style="background:linear-gradient(135deg,var(--success) 0%,#0d7a3e 100%);">
+      <div class="container text-center">
+        <h1>All Government Schemes</h1>
+        <p>Explore 40+ welfare schemes for citizens across India</p>
+        <div style="max-width:560px;margin:20px auto 0;">
+          <input type="text" id="searchSchemes" placeholder="Search for schemes (e.g., PM Kisan, Ayushman Bharat...)"
+            class="form-input" style="border-radius:var(--radius-full);padding:12px 20px;"
+            onkeyup="filterItems('schemes')" />
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div id="schemesGrid" class="grid-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- States Tab -->
+  <div id="states-tab" class="tab-content">
+    <section class="page-hero">
+      <div class="container text-center">
+        <h1>State-Specific Services</h1>
+        <p>Select your state to view local services and schemes</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div id="statesGrid" class="grid-4"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="gov-footer">
+    <div class="container">
+      <div class="grid-4">
+        <div><h4>Gov E-Services</h4><p style="font-size:13px;">Digital platform for citizen services in India.</p></div>
+        <div><h4>Quick Links</h4><a href="../../Main.html">Home</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+        <div><h4>Services</h4><a href="all_schemes.html">All Services</a><a href="all_schemes.html">Schemes</a><a href="state_services.html">State Services</a></div>
+        <div><h4>Contact</h4><p style="font-size:13px;">Mahesana, Gujarat</p><p style="font-size:13px;">+91 99986 92224</p></div>
+      </div>
+      <div class="gov-footer-bottom"><span>© 2026 Gov E-Services Portal | All Rights Reserved</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const services = [
+      { name: 'Aadhaar Card', icon: '🆔', category: 'Identity', description: 'Apply for Aadhaar card', link: 'services.html' },
+      { name: 'PAN Card', icon: '💳', category: 'Tax', description: 'Apply for PAN card', link: 'services.html' },
+      { name: 'Passport', icon: '🛂', category: 'Travel', description: 'Apply for passport', link: 'services.html' },
+      { name: 'Driving License', icon: '🚗', category: 'Transport', description: 'Apply for driving license', link: 'services.html' },
+      { name: 'Voter ID', icon: '🗳️', category: 'Election', description: 'Apply for voter ID', link: 'services.html' },
+      { name: 'Birth Certificate', icon: '👶', category: 'Certificate', description: 'Get birth certificate', link: 'services.html' },
+      { name: 'Income Certificate', icon: '📄', category: 'Certificate', description: 'Apply for income certificate', link: 'services.html' },
+      { name: 'Ration Card', icon: '🍚', category: 'Welfare', description: 'Apply for ration card', link: 'services.html' }
+    ];
+
+    const schemes = [
+      { name: 'PM Kisan Samman Nidhi', icon: '🌾', category: 'Agriculture', description: 'Financial support for farmers', link: 'all_schemes.html' },
+      { name: 'Ayushman Bharat', icon: '🏥', category: 'Health', description: 'Health insurance scheme', link: 'all_schemes.html' },
+      { name: 'PM Awas Yojana', icon: '🏠', category: 'Housing', description: 'Housing for all', link: 'all_schemes.html' },
+      { name: 'Sukanya Samriddhi Yojana', icon: '👧', category: 'Women', description: 'Savings scheme for girl child', link: 'all_schemes.html' },
+      { name: 'PM Mudra Yojana', icon: '💼', category: 'Business', description: 'Loans for small businesses', link: 'all_schemes.html' },
+      { name: 'Pradhan Mantri Jan Dhan Yojana', icon: '🏦', category: 'Banking', description: 'Financial inclusion', link: 'all_schemes.html' }
+    ];
+
+    const states = [
+      { name: 'Maharashtra', icon: '../../assets/img/states/Maharashtra.png' },
+      { name: 'Gujarat', icon: '../../assets/img/states/Gujarat.png' },
+      { name: 'Karnataka', icon: '../../assets/img/states/Karnataka.png' },
+      { name: 'Tamil Nadu', icon: '../../assets/img/states/Tamil_Nadu.png' },
+      { name: 'Uttar Pradesh', icon: '../../assets/img/states/Uttar_Pradesh.png' },
+      { name: 'West Bengal', icon: '../../assets/img/states/West_Bengal.png' },
+      { name: 'Rajasthan', icon: '../../assets/img/states/Rajasthan.png' },
+      { name: 'Delhi', icon: '../../assets/img/states/Delhi.png' }
+    ];
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabName + '-tab').classList.add('active');
+      document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+    }
+
+    function renderServices() {
+      document.getElementById('servicesGrid').innerHTML = services.map(s => `
+        <div class="item-card" onclick="window.location.href='${s.link}'">
+          <div class="item-icon">${s.icon}</div>
+          <h3 style="margin-bottom:6px;">${s.name}</h3>
+          <p style="font-size:13px;margin-bottom:12px;">${s.description}</p>
+          <span class="badge badge-primary">${s.category}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderSchemes() {
+      document.getElementById('schemesGrid').innerHTML = schemes.map(s => `
+        <div class="item-card" onclick="window.location.href='${s.link}'">
+          <div class="item-icon">${s.icon}</div>
+          <h3 style="margin-bottom:6px;">${s.name}</h3>
+          <p style="font-size:13px;margin-bottom:12px;">${s.description}</p>
+          <span class="badge badge-approved">${s.category}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderStates() {
+      document.getElementById('statesGrid').innerHTML = states.map(s => `
+        <div class="state-card" onclick="window.location.href='state_services.html?state=${s.name}'">
+          <img src="${s.icon}" alt="${s.name}" onerror="this.style.display='none'">
+          <h4>${s.name}</h4>
+        </div>
+      `).join('');
+    }
+
+    function filterItems(type) {
+      const term = document.getElementById(`search${type.charAt(0).toUpperCase() + type.slice(1)}`).value.toLowerCase();
+      const items = type === 'services' ? services : schemes;
+      const grid = document.getElementById(`${type}Grid`);
+      const filtered = items.filter(i => i.name.toLowerCase().includes(term) || i.description.toLowerCase().includes(term) || i.category.toLowerCase().includes(term));
+      const badgeClass = type === 'services' ? 'badge-primary' : 'badge-approved';
+      grid.innerHTML = filtered.map(i => `
+        <div class="item-card" onclick="window.location.href='${i.link}'">
+          <div class="item-icon">${i.icon}</div>
+          <h3 style="margin-bottom:6px;">${i.name}</h3>
+          <p style="font-size:13px;margin-bottom:12px;">${i.description}</p>
+          <span class="badge ${badgeClass}">${i.category}</span>
+        </div>
+      `).join('');
+    }
+
+    renderServices();
+    renderSchemes();
+    renderStates();
+  </script>
+</body>
+</html>
